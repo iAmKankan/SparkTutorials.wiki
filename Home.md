@@ -12,10 +12,16 @@ Basically there are three ways to create a DataFrame-
   *  From Collections
 
 **********How to creating a DataFrame From Existing RDD?**********
-Creating a Scala List
+
+We are creating a Scala List first
+
 val colors = List("white","green","yellow","red","brown","pink") 
 
-Pass the List in parallelize() to create an RDD-
-val rdd = sc.parallelize(colors)
-val babynames = spark.read.option("inferSchema","true").option("header","false").csv("/FileStore/tables/1oiejwr41491830958743/baby_names_reduced.csv")
+Passing the List in parallelize() to create an RDD-
 
+val rdd = sc.parallelize(colors)
+
+`val tuple = rdd.map(x => (x,x.length)).toDF("color","length")`
+
+To create a DataFrame from an existing RDD, The RDD must be in Tuple form. In order to do this we put a map() on the RDD named rdd, we are passing each elements (x) and making a Tuple (here pair of "x,x.length")
+"toDf()" is responsible to transfer a RDD to a DataFrame.
