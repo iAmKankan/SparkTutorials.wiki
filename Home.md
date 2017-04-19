@@ -1,5 +1,5 @@
 Welcome to the SparkTutorials wiki!
-## ## DataFrames 
+## DataFrames 
 ******What Are DataFrames?******
 
 In Spark, a DataFrame is a distributed collection of data organized into named columns. It is conceptually equivalent to a table in a relational database or a data frame in R/Python, but with richer optimizations under the hood. DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs.
