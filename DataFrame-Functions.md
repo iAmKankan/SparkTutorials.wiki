@@ -17,19 +17,20 @@ Example:
  
 `+------+-----+----------+`   
  | Name| max|Total Debt|   
- +------+-----+----------+   
+` +------+-----+----------+`   
  | raju|850.0| 850.0|    
  | ankit|375.0| 425.0|   
  |arijit|550.0| 1350.0|   
- +------+-----+----------+
+` +------+-----+----------+`
 
 **groupBy():**
 Groups data on a specific column. Should be followed by a aggregate function.    
 Syntax: `groupBy(<data_to_work_on>)` 
 
-**alias():**
+**alias() and as():**
  Alias Names of Columns  
-Syntax: `alias(<string>)`  
+Syntax: `alias(<string>)`    
+      `<out_put_as_a_column> as <string>`
 
 **display():**  
 Shows the data of the DataFrame in DataFrame style.    
@@ -38,3 +39,27 @@ Syantax: `display(<DataFrame_name>)`
 **show():**  
 Shows the data of the DataFrame in Data Base style.    
 Syantax: `<DataFrame_name>.show()`
+
+**count():**
+Count the number of rows in a DataFrame.  
+Syntax: `<dataframe_name>.count()
+
+**printSchema():**
+Prints the schema of a DataFrame.   
+Syntax: `<dataframe_name>.printSchema()`   
+
+**describe():**  
+Performs a group of operations and returns those results as a new column alongside the old DataFrame. Those operations are count(number of rows),standard deviation(a quantity expressing by how much the members of a group differ from the mean value for the group),mean,max,min.  
+Syntax: `<dataframe_name>.describe(<column_name>)`  //column name is optional here   
+
+**select():**
+Just like its DB counter part  
+Syntax: `<dataframe_name>.select("*")` //no need to put "from <table_name>"
+
+**filter():**  
+Filters some condition(s)  
+Syntax: `<df_name>.filter(<condition1> ||...&& <conditionN>)`
+
+**where():**  
+Equivalent to filter().  
+Syntax: `<df_name>.where(<condition1> ||...&& <conditionN>)`
