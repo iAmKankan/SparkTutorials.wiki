@@ -23,7 +23,7 @@ To create a DataFrame from an existing RDD, The RDD must be in Tuple form. In or
 `val babynames = spark.read.option("inferSchema","true").option("header","true").csv("/FileStore/tables/1oiejwr41491830958743/baby_names_reduced.csv")`   
 There is "inferSchema" option to automatically recognize the type of the variable. Where as "header" is to take the first line of the csv file as the header.
 
-**********How to create DataFrames From Collections:**********
+**********How to create DataFrames From Collections:**********   
 // Create the case classes for our domain  
 `case class Department(id: String, name: String)`   
 `case class Employee(firstName: String, lastName: String, email: String, salary: Int)`    
