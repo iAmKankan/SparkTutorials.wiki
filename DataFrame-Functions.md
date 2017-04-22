@@ -15,3 +15,26 @@ Example:
 `import org.apache.spark.sql.types._ //for cast(DoubleType)`         
 `df1.groupBy("Name").agg(max(col("amount").cast(DoubleType)).alias("max"),sum("Amount").alias("Total Debt")).show()` 
  
+`+------+-----+----------+`   
+ | Name| max|Total Debt|   
+ +------+-----+----------+   
+ | raju|850.0| 850.0|    
+ | ankit|375.0| 425.0|   
+ |arijit|550.0| 1350.0|   
+ +------+-----+----------+
+
+**groupBy():**
+Groups data on a specific column. Should be followed by a aggregate function.    
+Syntax: `groupBy(<data_to_work_on>)` 
+
+**alias():**
+ Alias Names of Columns  
+Syntax: `alias(<string>)`  
+
+**display():**  
+Shows the data of the DataFrame in DataFrame style.    
+Syantax: `display(<DataFrame_name>)`
+
+**show():**  
+Shows the data of the DataFrame in Data Base style.    
+Syantax: `<DataFrame_name>.show()`
