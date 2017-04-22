@@ -1,8 +1,17 @@
 ### All DataFrame functions   
 
 
-There are total 85 DataFrame functions    
+There are total 85 DataFrame functions in Spark 2.1    
 `agg, alias, apply, as, asInstanceOf, cache, checkpoint, coalesce, col, collet, collectAsList, columns, count, createGlobalTempView, createOrReplaceTempView, createTempView, crossJoin, cube, describe, distinct, drop, dropDuplicates, dtype, except, explain, explode, filter, first, flatMap, foreach, foreachPartition, groupBy, groupByKey, head, inputFiles, intersect, isInstanceOf, isLocal, isStreaming, javaRDD, join, joinWith, limit, map, mapPartition, na, orderBy, persist, printSchema, queryExecution, randomSplit, randomSplitAsList, rdd, reduce, registerTempTable, repartition, rollup, sample, schema, select, selectExpr, show, sort, sortWithinPartitions, sparkSession, sqlContext, stat, storageLevel, take, takeAsList, toDF, toJavaRDD, toJSON, toLocalIterator, toString, transform, union, unionAll, unpersist, where, withColumn, withColumRenamed, withWatermark, write, writeStream`    
 
-Let's see some functions-
+Let's see some functions-   
+**agg():**   
+The agg function allows you to perform aggregations on your Spark DataFrame, and returns a new column with the calculated output.   
+Syntax: `agg(<data_to_work_on>,<aggrigate_function>)`  
+Example:   
+`val df1 = sc.parallelize(List(("2016-6","arijit","500"),("2016-7","ankit","375"),("2016-7","arijit","200"),("2016-8","raju","850"),("2017-2","arijit","550"),("2017-3","ankit","50"),("2017-4","arijit","100"))).toDF("Date","Name","Amount")`   
 
+`import org.apache.spark.sql.functions._ //  for max()`   
+`import org.apache.spark.sql.types._ //for cast(DoubleType)`         
+`df1.groupBy("Name").agg(max(col("amount").cast(DoubleType)).alias("max"),sum("Amount").alias("Total Debt")).show()` 
+ 
