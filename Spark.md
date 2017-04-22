@@ -1,6 +1,6 @@
-Welcome to the SparkTutorials wiki!
+Welcome to the SparkTutorial wiki!
 ## Basic Concept on DataFrames 
-******What Are DataFrames?******   
+******What is a DataFrame?******   
 In Spark, a DataFrame is a distributed collection of data organized into named columns. It is conceptually equivalent to a table in a relational database or a data frame in R/Python, but with richer optimizations under the hood. DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs.
 
 **********Here we are going to see some DataFrame examples through Scala.**********   
@@ -9,21 +9,21 @@ Basically there are three ways to create a DataFrame-
   *  From a File
   *  From Collections
 
-**********How to creating a DataFrame From Existing RDD?**********   
+**********How to creating a DataFrame From a Existing RDD?**********   
 We are creating a Scala List first  
 `val colors = List("white","green","yellow","red","brown","pink")`
 
-Passing the List in parallelize() to create an RDD-    
+Passing the List in parallelize() to create a RDD-    
 ` val rdd = sc.parallelize(colors)`     
 To create a DataFrame from an existing RDD, The RDD must be in Tuple form. In order to do this we put a map() on the RDD named rdd, we are passing each elements (x) and making a Tuple (here pair of "x,x.length")
 "toDF()" is responsible to transfer a RDD to a DataFrame.    
 `val myNewDF = rdd.map(x => (x,x.length)).toDF("color","length")`     
 
-**********How to create DataFrames From Files:**********    
+**********How to create DataFrames From Files?**********    
 `val babynames = spark.read.option("inferSchema","true").option("header","true").csv("/FileStore/tables/1oiejwr41491830958743/baby_names_reduced.csv")`   
 There is "inferSchema" option to automatically recognize the type of the variable. Where as "header" is to take the first line of the csv file as the header.
 
-**********How to create DataFrames From Collections:**********   
+**********How to create DataFrames From Collections?**********   
 // Create the case classes for our domain  
 `case class Department(id: String, name: String)`   
 `case class Employee(firstName: String, lastName: String, email: String, salary: Int)`    
@@ -75,6 +75,5 @@ There is "inferSchema" option to automatically recognize the type of the variabl
 `}.cache()`                  
 `display(explodeDF)`   
 
-****All DataFrame functions****   
-agg, alias, apply, as, asInstanceOf, cache, checkpoint, coalesce, col, collet, collectAsList, columns, count, createGlobalTempView, createOrReplaceTempView, createTempView, crossJoin, cube, describe, distinct, drop, dropDuplicates, dtype, except, explain, explode, filter, first, flatMap, foreach, foreachPartition, groupBy, groupByKey, head, inputFiles, intersect, isInstanceOf, isLocal, isStreaming, javaRDD, join, joinWith, limit, map, mapPartition, na, orderBy, persist, printSchema, queryExecution, randomSplit, randomSplitAsList, rdd, reduce, registerTempTable, repartition, rollup, sample, schema, select, selectExpr, show, sort, sortWithinPartitions, sparkSession, sqlContext, stat, storageLevel, take, takeAsList, toDF, toJavaRDD, toJSON, toLocalIterator, toString, transform, union, unionAll, unpersist, where, withColumn, withColumRenamed, withWatermark, write, writeStream
+
 
