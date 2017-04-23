@@ -70,4 +70,4 @@ Syntax: `<df_name>.where(<condition1> ||...&& <conditionN>)`
 Returns a DataFrames.  
 Syntax: `<df_name>.map(<each_row>)`  
 Example: `import org.apache.spark.sql.Row`//needed to use Row object  
-`val myRDD=myDF.map{case Row(a: String, b: Int) => (a, b)}` // we are converting a DataFrame to a RDD 
+`val myRDD=myDF.map{case Row(a: String, b: Int) => (a, b)}` // we are converting a DataFrame to a Dataset 
