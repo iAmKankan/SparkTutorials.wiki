@@ -1,7 +1,7 @@
 ### All DataFrame functions   
 
 
-There are 85 DataFrame functions in Spark 2.1    
+There are total 85 DataFrame functions in Spark 2.1    
 `agg, alias, apply, as, asInstanceOf, cache, checkpoint, coalesce, col, collet, collectAsList, columns, count, createGlobalTempView, createOrReplaceTempView, createTempView, crossJoin, cube, describe, distinct, drop, dropDuplicates, dtype, except, explain, explode, filter, first, flatMap, foreach, foreachPartition, groupBy, groupByKey, head, inputFiles, intersect, isInstanceOf, isLocal, isStreaming, javaRDD, join, joinWith, limit, map, mapPartition, na, orderBy, persist, printSchema, queryExecution, randomSplit, randomSplitAsList, rdd, reduce, registerTempTable, repartition, rollup, sample, schema, select, selectExpr, show, sort, sortWithinPartitions, sparkSession, sqlContext, stat, storageLevel, take, takeAsList, toDF, toJavaRDD, toJSON, toLocalIterator, toString, transform, union, unionAll, unpersist, where, withColumn, withColumRenamed, withWatermark, write, writeStream`    
 
 Let's see some functions-   
@@ -23,14 +23,16 @@ Example:
  |arijit|550.0| 1350.0|   
 ` +------+-----+----------+`
 
-**groupBy():**
+**groupBy():**  
 Groups data on a specific column. Should be followed by a aggregate function.    
 Syntax: `groupBy(<data_to_work_on>)` 
 
-**alias() and as():**
+**alias() and as():**  
  Alias Names of Columns  
 Syntax: `alias(<string>)`    
-      `<out_put_as_a_column> as <string>`
+      `<out_put_as_a_column> as <string>`  
+Example: Converting a DF to RDD  
+           `myDF.as[(String, Int,Int)].rdd`   
 
 **display():**  
 Shows the data of the DataFrame in DataFrame style.    
@@ -41,11 +43,11 @@ Shows the data of the DataFrame in Data Base style.
 Syantax: `<DataFrame_name>.show()`
 
 **count():**
-Count the number of rows in a DataFrame.  
+Count the number of rows in a Long value.  
 Syntax: `<dataframe_name>.count()
 
 **printSchema():**
-Prints the schema of a DataFrame.   
+Returns the schema of a DataFrame.   
 Syntax: `<dataframe_name>.printSchema()`   
 
 **describe():**  
@@ -63,3 +65,9 @@ Syntax: `<df_name>.filter(<condition1> ||...&& <conditionN>)`
 **where():**  
 Equivalent to filter().  
 Syntax: `<df_name>.where(<condition1> ||...&& <conditionN>)`
+
+**map():**  
+Returns a DataFrames.  
+Syntax: `<df_name>.map(<each_row>)`  
+Example: `import org.apache.spark.sql.Row`//needed to use Row object  
+`val myRDD=myDF.map{case Row(a: String, b: Int) => (a, b)}` // we are converting a DataFrame to a RDD 
